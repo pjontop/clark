@@ -1,7 +1,13 @@
 class ApplicationController < ActionController::Base
-  # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
-  allow_browser versions: :modern
+  include Authentication
+  include Authorization
+  include BlockSearchEngineIndexing
+  include CurrentRequest, CurrentTimezone, SetPlatform
+  include RequestForgeryProtection
+  include TurboFlash, ViewTransitions
+  include RoutingHeaders
 
-  # Changes to the importmap will invalidate the etag for HTML responses
+  etag { "v1" }
   stale_when_importmap_changes
+  allow_browser versions: :modern
 end
