@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_12_20_120050) do
+ActiveRecord::Schema[8.1].define(version: 2025_12_20_120500) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -68,62 +68,6 @@ ActiveRecord::Schema[8.1].define(version: 2025_12_20_120050) do
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
   end
 
-  create_table "course_edits", force: :cascade do |t|
-    t.string "action", null: false
-    t.bigint "course_leaf_id", null: false
-    t.datetime "created_at", null: false
-    t.bigint "leafable_id", null: false
-    t.string "leafable_type", null: false
-    t.datetime "updated_at", null: false
-    t.index ["course_leaf_id"], name: "index_course_edits_on_course_leaf_id"
-    t.index ["leafable_type", "leafable_id"], name: "index_course_edits_on_leafable"
-  end
-
-  create_table "course_leaves", force: :cascade do |t|
-    t.bigint "course_id", null: false
-    t.datetime "created_at", null: false
-    t.bigint "leafable_id", null: false
-    t.string "leafable_type", null: false
-    t.float "position_score", null: false
-    t.string "status", null: false
-    t.string "title", null: false
-    t.datetime "updated_at", null: false
-    t.index ["course_id"], name: "index_course_leaves_on_course_id"
-    t.index ["leafable_type", "leafable_id"], name: "index_course_leaves_on_leafable"
-  end
-
-  create_table "course_pages", force: :cascade do |t|
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-  end
-
-  create_table "course_pictures", force: :cascade do |t|
-    t.string "caption"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-  end
-
-  create_table "course_sections", force: :cascade do |t|
-    t.text "body"
-    t.datetime "created_at", null: false
-    t.string "theme"
-    t.datetime "updated_at", null: false
-  end
-
-  create_table "courses", force: :cascade do |t|
-    t.string "author"
-    t.datetime "created_at", null: false
-    t.bigint "identity_id", null: false
-    t.boolean "published", default: false, null: false
-    t.string "slug", null: false
-    t.string "subtitle"
-    t.string "theme", default: "blue", null: false
-    t.string "title", null: false
-    t.datetime "updated_at", null: false
-    t.index ["identity_id", "slug"], name: "index_courses_on_identity_id_and_slug", unique: true
-    t.index ["identity_id"], name: "index_courses_on_identity_id"
-  end
-
   create_table "identities", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "email_address", null: false
@@ -140,14 +84,6 @@ ActiveRecord::Schema[8.1].define(version: 2025_12_20_120050) do
     t.datetime "updated_at", null: false
     t.index ["identity_id"], name: "index_identity_access_tokens_on_identity_id"
     t.index ["token"], name: "index_identity_access_tokens_on_token", unique: true
-  end
-
-  create_table "legacy_users", force: :cascade do |t|
-    t.datetime "created_at", null: false
-    t.string "email_address", null: false
-    t.string "password_digest", null: false
-    t.datetime "updated_at", null: false
-    t.index ["email_address"], name: "index_legacy_users_on_email_address", unique: true
   end
 
   create_table "magic_links", force: :cascade do |t|
@@ -187,100 +123,11 @@ ActiveRecord::Schema[8.1].define(version: 2025_12_20_120050) do
     t.index ["identity_id"], name: "index_users_on_identity_id"
   end
 
-  create_table "writebook_accesses", force: :cascade do |t|
-    t.bigint "book_id", null: false
-    t.datetime "created_at", null: false
-    t.string "level", null: false
-    t.datetime "updated_at", null: false
-    t.bigint "user_id", null: false
-    t.index ["book_id"], name: "index_writebook_accesses_on_book_id"
-    t.index ["user_id", "book_id"], name: "index_writebook_accesses_on_user_id_and_book_id", unique: true
-    t.index ["user_id"], name: "index_writebook_accesses_on_user_id"
-  end
-
-  create_table "writebook_accounts", force: :cascade do |t|
-    t.datetime "created_at", null: false
-    t.text "custom_styles"
-    t.string "join_code", null: false
-    t.string "name", null: false
-    t.datetime "updated_at", null: false
-    t.index ["join_code"], name: "index_writebook_accounts_on_join_code", unique: true
-  end
-
-  create_table "writebook_books", force: :cascade do |t|
-    t.string "author"
-    t.datetime "created_at", null: false
-    t.boolean "everyone_access", default: true, null: false
-    t.bigint "identity_id", null: false
-    t.boolean "published", default: false, null: false
-    t.string "slug", null: false
-    t.string "subtitle"
-    t.string "theme", default: "blue", null: false
-    t.string "title", null: false
-    t.datetime "updated_at", null: false
-    t.index ["identity_id", "slug"], name: "index_writebook_books_on_identity_id_and_slug", unique: true
-    t.index ["identity_id"], name: "index_writebook_books_on_identity_id"
-    t.index ["published"], name: "index_writebook_books_on_published"
-  end
-
-  create_table "writebook_edits", force: :cascade do |t|
-    t.string "action", null: false
-    t.datetime "created_at", null: false
-    t.bigint "leaf_id", null: false
-    t.bigint "leafable_id", null: false
-    t.string "leafable_type", null: false
-    t.datetime "updated_at", null: false
-    t.index ["leaf_id"], name: "index_writebook_edits_on_leaf_id"
-    t.index ["leafable_type", "leafable_id"], name: "index_writebook_edits_on_leafable"
-  end
-
-  create_table "writebook_leaves", force: :cascade do |t|
-    t.bigint "book_id", null: false
-    t.datetime "created_at", null: false
-    t.bigint "leafable_id", null: false
-    t.string "leafable_type", null: false
-    t.float "position_score", null: false
-    t.text "search_content"
-    t.text "search_title"
-    t.string "status", null: false
-    t.string "title", null: false
-    t.datetime "updated_at", null: false
-    t.index "((setweight(to_tsvector('english'::regconfig, COALESCE(search_title, ''::text)), 'A'::\"char\") || setweight(to_tsvector('english'::regconfig, COALESCE(search_content, ''::text)), 'B'::\"char\")))", name: "index_writebook_leaves_on_search_document", using: :gin
-    t.index ["book_id"], name: "index_writebook_leaves_on_book_id"
-    t.index ["leafable_type", "leafable_id"], name: "index_writebook_leaves_on_leafable"
-  end
-
-  create_table "writebook_pages", force: :cascade do |t|
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-  end
-
-  create_table "writebook_pictures", force: :cascade do |t|
-    t.string "caption"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-  end
-
-  create_table "writebook_sections", force: :cascade do |t|
-    t.text "body"
-    t.datetime "created_at", null: false
-    t.string "theme"
-    t.datetime "updated_at", null: false
-  end
-
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
-  add_foreign_key "course_edits", "course_leaves", column: "course_leaf_id"
-  add_foreign_key "course_leaves", "courses"
-  add_foreign_key "courses", "identities"
   add_foreign_key "identity_access_tokens", "identities"
   add_foreign_key "magic_links", "identities"
   add_foreign_key "sessions", "identities"
   add_foreign_key "users", "accounts"
   add_foreign_key "users", "identities"
-  add_foreign_key "writebook_accesses", "identities", column: "user_id"
-  add_foreign_key "writebook_accesses", "writebook_books", column: "book_id"
-  add_foreign_key "writebook_books", "identities"
-  add_foreign_key "writebook_edits", "writebook_leaves", column: "leaf_id"
-  add_foreign_key "writebook_leaves", "writebook_books", column: "book_id"
 end
